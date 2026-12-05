@@ -1,40 +1,5 @@
 import re
 
-# skills
-#
-# NOTE ON CATEGORIES ADDED IN THIS UPDATE
-# ----------------------------------------
-# The approved candidates in corrected_ontology_candidates.csv included several
-# skills that did not fit cleanly into any existing category. Rather than force
-# them into an unrelated bucket, the following new top-level categories were
-# introduced (each holds only genuinely new, CSV-approved skills):
-#   - "devops"             : CI/CD & configuration-management tooling (Ansible,
-#                             Chef, Puppet, Terraform, Jenkins, GitLab CI, ...).
-#                             Docker/Kubernetes were already ontology entries
-#                             (in "cloud") before this update and were left
-#                             there rather than moved, to avoid an unrelated
-#                             structural change.
-#   - "data_engineering"   : Big Data / Apache Spark - distinct from "ai_ml"
-#                             (data processing/storage at scale vs modeling).
-#   - "networking"         : DNS, HTTP, NTP, TCP/IP - core network protocols,
-#                             not previously represented anywhere.
-#   - "testing"            : QA tools/techniques (Selenium, Jasmine, Karma,
-#                             PyUnit, Protractor, Regression/Exploratory Testing).
-#   - "mobile_development" : Apple/iOS + hybrid mobile frameworks (Cocoa Touch,
-#                             Core Animation/Data/Graphics/Text, Ionic, PhoneGap).
-#   - "operating_systems"  : Linux, Windows.
-#   - "cybersecurity"      : OpenAM (identity/access management). Only one
-#                             entry today, but kept separate since it's a
-#                             distinct domain from developer tooling.
-#   - "other"              : Named products that don't fit a clean domain
-#                             bucket (Mule/MuleSoft, SYSPRO ERP, WordPress),
-#                             mirroring the CSV's own "Other" category label.
-#
-# Everything else was added into whichever existing category was the closest
-# fit (e.g. ".NET"/"CSS"/"HTML"/"Bootstrap"/"jQuery" went into "web_frameworks"
-# alongside the pre-existing Node.js/Tailwind CSS entries, since that category
-# was already a general "web technology" bucket rather than strictly frameworks).
-
 SKILL_ONTOLOGY = {
     "programming_languages": {
         "Python": ["python"],
@@ -51,7 +16,6 @@ SKILL_ONTOLOGY = {
         "Kotlin": ["kotlin"],
         "Swift": ["swift"],
         "SQL": ["sql"],
-        # --- added from approved CSV candidates ---
         "Objective-C": ["objective-c"],
         "Perl": ["perl"],
         "Scala": ["scala"],
@@ -64,15 +28,8 @@ SKILL_ONTOLOGY = {
         "FastAPI": ["fastapi"],
         "Flask": ["flask"],
         "Django": ["django"],
-        # "angular 8.x+" added as an alias per CSV instruction (not a new skill)
-        "Angular": ["angular", "angular 8.x+"],
         "Vue.js": ["vue", "vue.js", "vuejs"],
         "Tailwind CSS": ["tailwind css", "tailwind"],
-        # --- added from approved CSV candidates ---
-        # ".NET" and ".NET Core" are kept as two separate skills per the CSV's
-        # explicit instruction. See the matching-logic notes near the bottom
-        # of this file for a caveat about how boundary-based substring
-        # matching interacts with these two specifically.
         ".NET": [".net"],
         ".NET Core": [".net core"],
         "Bootstrap": ["bootstrap"],
@@ -88,15 +45,7 @@ SKILL_ONTOLOGY = {
         "PostgreSQL": ["postgresql", "postgres"],
         "SQLite": ["sqlite"],
         "Redis": ["redis"],
-        # "oracle database" added as an alias of the existing "Oracle" entry.
-        # The CSV's canonical name for this candidate was "Oracle Database",
-        # but the ontology already had a working, referenced canonical name
-        # "Oracle" - renaming it could break other CareerAI modules (skill
-        # evidence / hierarchy / job-matching) that depend on that exact
-        # string, so the existing canonical name was kept and the CSV's
-        # phrasing was folded in as an alias instead.
         "Oracle": ["oracle", "oracle database"],
-        # --- added from approved CSV candidates ---
         "Database Design": ["database design"],
         "Database Administration": ["database administration"],
         "Elasticsearch": ["elasticsearch"],
@@ -147,10 +96,6 @@ SKILL_ONTOLOGY = {
         "Scikit-learn": ["scikit-learn", "sklearn"],
         "Pandas": ["pandas"],
         "NumPy": ["numpy"],
-        # --- added from approved CSV candidates ---
-        # Bare "ANN" was deliberately left out of the alias list: it's a
-        # common short name/initialism outside of ML contexts, so only the
-        # unambiguous spelled-out forms are matched.
         "Artificial Neural Networks (ANN)": [
             "artificial neural network (ann)",
             "artificial neural networks (ann)",
@@ -166,9 +111,6 @@ SKILL_ONTOLOGY = {
         "Google Cloud": ["google cloud", "google cloud platform", "gcp"],
         "Docker": ["docker"],
         "Kubernetes": ["kubernetes", "k8s"],
-        # --- added from approved CSV candidates ---
-        # "Azure Functions" is kept distinct from "Microsoft Azure" (specific
-        # serverless product vs. the platform as a whole).
         "Azure Functions": ["azure functions"],
         "Cloud Computing": ["cloud computing"],
         "Cloudify": ["cloudify"],
@@ -181,11 +123,9 @@ SKILL_ONTOLOGY = {
         "VS Code": ["vs code", "visual studio code"],
         "Monaco Editor": ["monaco editor", "monaco"],
         "Passport.js": ["passport.js", "passport"],
-        # --- added from approved CSV candidates ---
         "Bash": ["bash"],
         "Gerrit": ["gerrit"],
         "IBM Rational ClearCase": ["ibm rational clearcase"],
-        # Distinct from "Git" - the general practice/concept, not one tool.
         "Version Control": ["version control"],
     },
     "backend_concepts": {
@@ -212,10 +152,6 @@ SKILL_ONTOLOGY = {
         "API Orchestration": ["api orchestration"],
         "Secure File Handling": ["secure file handling"],
         "Protected Routes": ["protected routes"],
-        # --- added from approved CSV candidates ---
-        # Placed alongside REST API (same domain: API technologies), rather
-        # than in "web_frameworks", for consistency with where REST API
-        # already lives.
         "GraphQL": ["graphql"],
     },
     "software_engineering": {
@@ -233,11 +169,7 @@ SKILL_ONTOLOGY = {
         "Web Application Development": ["web application development"],
         "Full-Stack Development": ["full-stack", "full stack"],
         "Concurrent Systems": ["concurrent users", "concurrency"],
-        # --- added from approved CSV candidates ---
         "Microservices": ["microservices", "micro-services", "micro-services pattern"],
-        # Kept separate from "Object-Oriented Programming" per the
-        # no-merge-distinct-technologies rule - design and programming are
-        # related but not identical skills.
         "Object-Oriented Design": ["object-oriented design", "object oriented design"],
     },
     "soft_skills": {
@@ -246,7 +178,6 @@ SKILL_ONTOLOGY = {
         "Teamwork": ["teamwork", "team work"],
         "Problem Solving": ["problem solving", "problem-solving"],
     },
-    # ================= NEW CATEGORIES (see note at top of file) =================
     "devops": {
         "DevOps": ["devops","dev ops"],
         "Ansible": ["ansible"],
@@ -263,9 +194,6 @@ SKILL_ONTOLOGY = {
     },
     "data_engineering": {
         "Big Data": ["big data"],
-        # Bare "Spark" is deliberately excluded - the CSV flagged it as an
-        # ambiguous term, so only the unambiguous "Apache Spark" form is
-        # matched.
         "Apache Spark": ["apache spark"],
     },
     "networking": {   
@@ -414,9 +342,6 @@ def extract_skills_from_text(text):
 
     extracted_skills = {}
     for category, canonical_name, spans in matches_by_skill:
-        # Keep the skill if at least one occurrence is not contained in a
-        # longer matched alias. This preserves independent mentions such as
-        # "C++ and C" or ".NET and .NET Core".
         has_independent_match = False
         for start, end in spans:
             shadowed = any(
@@ -445,6 +370,8 @@ def extract_skills_from_profile(profile):
         "internships",
         "research",
         "coursework",
+        "certifications",
+        "achievements",
     ]
 
     text_parts = []
