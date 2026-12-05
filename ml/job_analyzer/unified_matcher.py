@@ -118,7 +118,8 @@ def build_roadmap_evidence(resume_skill_profile):
     confidence_mapping = {
         "high": 1.0,
         "medium": 0.6,
-        "low": 0.3
+        "low": 0.3,
+        "very high": 1.0
     }
 
     for skill, skill_data in resume_skill_profile.items():

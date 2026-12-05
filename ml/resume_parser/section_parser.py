@@ -57,6 +57,9 @@ SECTION_ALIASES = {
 
     "skills": [
         "skills",
+        "Technical Skills",
+        "skills and expertise",
+        "skills and competencies",
         "technical skills",
         "technical expertise",
         "technical competencies",
@@ -75,10 +78,9 @@ SECTION_ALIASES = {
         "technical skill set",
         "technical skillset",
         "technical abilities",
-        "technical knowledge and skills"
+        "technical knowledge and skills",
         "technicalskills",
         "technical skill",
-        "technical skills",
     ],
 
     # -------------------------
@@ -292,6 +294,8 @@ SECTION_ALIASES = {
 }
 
 
+
+
 def normalize_heading(line):
 
     line = line.strip().lower()
@@ -313,23 +317,18 @@ def normalize_heading(line):
 
     return line
 
+import re
 
+def _key(text):
+    return re.sub(r"[^a-z0-9]", "", normalize_heading(text)) 
+
+_HEADING_TO_SECTION = {
+    _key(alias): section
+    for section, aliases in SECTION_ALIASES.items()
+    for alias in aliases
+}
 def identify_section(line):
-
-    line = normalize_heading(line)
-
-
-    for section, aliases in SECTION_ALIASES.items():
-
-        normalized_aliases = [
-            normalize_heading(alias)
-            for alias in aliases
-        ]
-
-        if line in normalized_aliases:
-            return section
-
-    return None
+    return _HEADING_TO_SECTION.get(_key(line))
 
 
 def parse_sections(text):
