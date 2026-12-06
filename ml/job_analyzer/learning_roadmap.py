@@ -610,8 +610,7 @@ _module("fam_data_eng", "Learn a data engineering tool (generic)", "Advanced",
 # =============================================================================
 # 2. SKILL -> MODULE MAPPING  (canonical ontology names)
 # =============================================================================
-# Skills listed here have "detailed" coverage. Prerequisites are resolved from
-# each module's `requires`, so lists only need the skill's own modules.
+
 SKILL_MODULES = {
     # languages
     "Python": ["py_core", "py_intermediate"],
@@ -747,8 +746,6 @@ NON_TECHNICAL_CATEGORIES = {"soft_skills"}  # "other" stays unsupported on purpo
 # =============================================================================
 # 3. COMBINED PROJECTS  (one project exercising several missing skills)
 # =============================================================================
-# uses      - skills the project exercises
-# uses_any  - groups where ONE member is enough (e.g. any backend framework)
 PROJECTS = [
     {"id": "backend_api", "title": "Authenticated REST API with a database",
      "uses": ["REST API", "Authentication", "JSON", "SQL", "PyUnit", "Docker", "Git", "Linux",

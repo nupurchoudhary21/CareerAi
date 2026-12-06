@@ -88,31 +88,4 @@ def normalize_candidates(candidates):
     return results
 
 
-if __name__ == "__main__":
-
-    test_candidates = [
-        "Python",
-        "Python Programming",
-        "React.js",
-        "ReactJS",
-        "CISCO",
-        "CCNA",
-        "Flutter",
-        "WordPress"
-    ]
-
-    results = normalize_candidates(
-        test_candidates
-    )
-
-    print("\nNORMALIZATION RESULTS:\n")
-
-    for result in results:
-
-        print(
-            f"{result['candidate']} "
-            f"-> {result['normalized']} "
-            f"(known={result['known']})"
-        )
-
 
